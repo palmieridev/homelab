@@ -70,6 +70,23 @@ releases:
     values:
       - ./values/externaldns.values.yaml
 
+  # Dedicated namespace and network policies for the Floci Lambda executor
+  - name: floci-runtime
+    namespace: floci
+    chart: ./charts/floci-runtime
+
+  # Upstream chart 0.1.0 from Floci release 2.5.0
+  - name: floci
+    namespace: floci
+    chart: git::https://github.com/floci-io/floci.git@charts/floci?ref=53ebf2a18cc384337d4c7762c3bf1fc0faa3e5fd
+    forceGoGetter: true
+    version: 0.1.0
+    needs:
+      - floci/floci-runtime
+    wait: true
+    values:
+      - ./values/floci.values.yaml
+
   # Prometheus
   - name: prometheus
     namespace: prometheus-system

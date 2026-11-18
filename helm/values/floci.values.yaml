@@ -1,0 +1,36 @@
+image:
+  # Floci 2.5.0 multi-architecture image. Chart 0.1.0 defaults to 2.4.0.
+  digest: sha256:a0fbf944d7f338cc0856f1ef83831ea749ff2be71956eb7a7fce08fc21458e19
+
+floci:
+  defaultRegion: us-east-1
+  lambda:
+    executor: kubernetes
+    kubernetes:
+      namespace: floci-lambda
+      initImage: docker.io/library/busybox:1.36.1@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
+  env:
+    FLOCI_SERVICES_UI_ENABLED: "false"
+
+rbac:
+  create: true
+
+service:
+  type: ClusterIP
+
+persistence:
+  enabled: false
+
+dataSizeLimit: 2Gi
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: "2"
+    memory: 1Gi
+
+tests:
+  lambda:
+    enabled: true
