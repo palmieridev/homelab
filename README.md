@@ -18,6 +18,7 @@ See docs/ for supporting guides:
 - docs/NETWORKING_GUIDE.md
 - docs/TROUBLESHOOTING.md
 - docs/logging-architecture.md
+- [Floci AWS emulator and Lambda](docs/FLOCI.md)
 
 
 ## Repository layout

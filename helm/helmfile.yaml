@@ -70,10 +70,12 @@ releases:
     values:
       - ./values/externaldns.values.yaml
 
-  # Dedicated namespace and network policies for the Floci Lambda executor
+  # Lambda namespace, network policies and Traefik middleware
   - name: floci-runtime
     namespace: floci
     chart: ./charts/floci-runtime
+    needs:
+      - traefik-system/traefik
 
   # Upstream chart 0.1.0 from Floci release 2.5.0
   - name: floci

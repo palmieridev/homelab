@@ -1,5 +1,5 @@
 apiVersion: v2
 name: floci-runtime
-description: Homelab namespace and network policies for Floci Lambda pods
+description: Homelab namespace, network policies, and LAN access controls for Floci
 type: application
-version: 0.1.0
+version: 0.2.0
