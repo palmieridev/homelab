@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../manifests
+patches:
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: lab-api
+        namespace: lab-startup
+      spec:
+        template:
+          spec:
+            containers:
+              - name: api
+                command: [python, -u, -B, /app/serve.py]

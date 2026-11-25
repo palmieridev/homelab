@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: lab
+  annotations:
+    homelab/description: No API permissions or mounted token needed
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: lab-startup-config
+  annotations:
+    homelab/description: Contains only a synthetic profile value for the startup exercise
+type: Opaque
+stringData:
+  profile: training
