@@ -42,9 +42,9 @@ ingress:
           pathType: Prefix
 
 persistence:
-  enabled: false
-
-dataSizeLimit: 2Gi
+  enabled: true
+  storageClass: longhorn
+  size: 2Gi
 
 resources:
   requests:

@@ -29,11 +29,14 @@ image version. The companion release creates the Lambda namespace before
 Floci installs its namespace-scoped RBAC.
 
 Select the homelab kube context before running Helmfile. These commands assume
-Traefik and ExternalDNS are already installed. The Pi-hole change rolls its
-single DNS deployment.
+Longhorn, MetalLB and ExternalDNS are already installed. The Floci sync includes the
+shared Traefik release. Its Service preserves client IPs with
+`externalTrafficPolicy: Local`, and its pod schedules on nodes eligible to
+announce the MetalLB address. Ingress requires a ready Traefik pod on one
+of those nodes. The Pi-hole change rolls its single DNS deployment.
 
 ```sh
-helmfile -f helm/helmfile.yaml -l name=floci-runtime -l name=floci sync --skip-needs
+helmfile -f helm/helmfile.yaml -l name=floci sync --include-transitive-needs --wait
 helmfile -f helm/helmfile.yaml -l name=pihole sync --wait
 helm test floci -n floci --logs --timeout 10m
 dig +short @192.168.50.235 floci.home
@@ -41,9 +44,10 @@ dig +short @192.168.50.235 probe.lambda-url.us-east-1.floci.home
 curl -fsS http://floci.home/_floci/health
 ```
 
-Both DNS queries should return `192.168.50.201`. Floci runs in memory, so
-replacing its pod resets emulated resources. The first Lambda invocation may
-take longer while the node pulls the runtime image.
+Both DNS queries should return `192.168.50.201`. Floci stores emulated state
+on a 2 GiB Longhorn PVC mounted at `/app/data`. When upgrading from memory
+mode, recreate any resources you still need from their source definitions.
+The first Lambda invocation may take longer while the node pulls the runtime image.
 
 ## Exercise the LAN endpoints
 
