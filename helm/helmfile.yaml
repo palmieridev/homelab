@@ -70,6 +70,25 @@ releases:
     values:
       - ./values/externaldns.values.yaml
 
+  # Lambda namespace, network policies and Traefik middleware
+  - name: floci-runtime
+    namespace: floci
+    chart: ./charts/floci-runtime
+    needs:
+      - traefik-system/traefik
+
+  # Upstream chart 0.1.0 from Floci release 2.5.0
+  - name: floci
+    namespace: floci
+    chart: git::https://github.com/floci-io/floci.git@charts/floci?ref=53ebf2a18cc384337d4c7762c3bf1fc0faa3e5fd
+    forceGoGetter: true
+    version: 0.1.0
+    needs:
+      - floci/floci-runtime
+    wait: true
+    values:
+      - ./values/floci.values.yaml
+
   # Prometheus
   - name: prometheus
     namespace: prometheus-system

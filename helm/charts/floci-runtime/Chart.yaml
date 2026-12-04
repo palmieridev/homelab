@@ -1,0 +1,5 @@
+apiVersion: v2
+name: floci-runtime
+description: Homelab namespace, network policies, and LAN access controls for Floci
+type: application
+version: 0.2.0

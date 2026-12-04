@@ -1,5 +1,11 @@
 ---
 DNS1: 192.168.50.1
+dnsmasq:
+  customDnsEntries:
+    # ExternalDNS publishes floci.home. Function IDs need a wildcard via dnsmasq.
+    # Match the Traefik MetalLB IP pinned in traefik.values.yaml.
+    - address=/*.lambda-url.us-east-1.floci.home/192.168.50.201
+    - local=/lambda-url.us-east-1.floci.home/
 persistentVolumeClaim:
   enabled: true
 ingress:

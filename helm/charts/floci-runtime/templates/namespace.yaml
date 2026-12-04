@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: floci-lambda
+  labels:
+    app.kubernetes.io/part-of: floci
+    # The upstream executor does not set the security context required by restricted.
+    pod-security.kubernetes.io/enforce: baseline
