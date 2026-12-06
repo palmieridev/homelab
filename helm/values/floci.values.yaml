@@ -45,6 +45,8 @@ persistence:
   enabled: true
   storageClass: longhorn
   size: 2Gi
+  annotations:
+    helm.sh/resource-policy: keep
 
 resources:
   requests:

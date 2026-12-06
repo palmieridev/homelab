@@ -49,6 +49,26 @@ on a 2 GiB Longhorn PVC mounted at `/app/data`. When upgrading from memory
 mode, recreate any resources you still need from their source definitions.
 The first Lambda invocation may take longer while the node pulls the runtime image.
 
+### Retain and reuse Floci data
+
+Apply the current Helm values before uninstalling Floci or rolling it back to a
+memory-only revision. The `helm.sh/resource-policy: keep` annotation tells Helm
+to retain the `floci-data` claim when it removes the other release resources.
+Keep the `floci` namespace and PVC. Deleting the PVC can delete the underlying
+Longhorn volume because its reclaim policy is `Delete`.
+
+To reinstall using the retained volume, confirm the claim is still bound with
+`kubectl -n floci get pvc floci-data`. Add these keys under `persistence` in
+`helm/values/floci.values.yaml`, then run the Floci sync command above.
+
+```yaml
+persistence:
+  enabled: true
+  existingClaim: floci-data
+```
+
+The chart mounts the existing claim at `/app/data` without creating a new one.
+
 ## Exercise the LAN endpoints
 
 Run this in a fresh temporary directory from a Pi-hole client with AWS CLI v2,
