@@ -1,0 +1,434 @@
+<!doctype html><html lang="en" data-standalone><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AWS DevOps study guide</title><style>
+:root {
+  color-scheme: light dark;
+  --guide-page: #f7f8fc;
+  --guide-ink: #182230;
+  --guide-muted: #445369;
+  --guide-card: #ffffff;
+  --guide-control: #edf1f7;
+  --guide-border: #adb8c8;
+  --guide-accent: #174cbc;
+  --guide-accent-ink: #ffffff;
+  --guide-info: #174cbc;
+  --guide-code: #edf1f7;
+  --guide-success: #12633b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --guide-page: #10151f;
+    --guide-ink: #edf2fa;
+    --guide-muted: #bac7da;
+    --guide-card: #182131;
+    --guide-control: #253149;
+    --guide-border: #697b96;
+    --guide-accent: #a8c7ff;
+    --guide-accent-ink: #12203c;
+    --guide-info: #a8c7ff;
+    --guide-code: #121a29;
+    --guide-success: #90e1b4;
+  }
+}
+
+body {
+  --ink: var(--foreground, var(--guide-ink));
+  --muted-ink: var(--muted-foreground, var(--guide-muted));
+  --panel: var(--card, var(--guide-card));
+  --control: var(--secondary, var(--guide-control));
+  --outline: var(--border, var(--guide-border));
+  --action: var(--primary, var(--guide-accent));
+  --action-ink: var(--primary-foreground, var(--guide-accent-ink));
+  --info-ink: var(--info, var(--guide-info));
+  --code-surface: var(--code-background, var(--guide-code));
+  --success-ink: var(--success, var(--guide-success));
+
+  margin: 0;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  color: var(--ink);
+}
+
+:root[data-standalone] {
+  background-color: var(--guide-page);
+}
+
+[data-standalone] body {
+  max-width: 56rem;
+  margin-inline: auto;
+  padding: clamp(16px, 4vw, 36px);
+}
+
+* { box-sizing: border-box; }
+p, li { line-height: 1.65; }
+p { margin: 10px 0; }
+h2 { font-size: 22px; margin: 8px 0; }
+h3 { font-size: 17px; margin: 18px 0 8px; }
+.muted, small, textarea::placeholder { color: var(--muted-ink); opacity: 1; }
+.intro { font-size: 18px; line-height: 1.5; }
+nav { display: flex; gap: 7px; flex-wrap: wrap; margin: 18px 0; }
+
+button, select, textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--control);
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+}
+button, select { padding: 9px 12px; cursor: pointer; }
+button[aria-pressed=true] { background: var(--action); color: var(--action-ink); }
+select { width: 100%; }
+textarea {
+  width: 100%;
+  min-height: 120px;
+  background: var(--code-surface);
+  padding: 10px;
+  line-height: 1.5;
+}
+
+:where(button, select, textarea, summary, a, input):focus-visible {
+  outline: 2px solid var(--ring, var(--info-ink));
+  outline-offset: 3px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--outline);
+  border-radius: var(--radius, 12px);
+  padding: 16px;
+  margin: 12px 0;
+}
+.badge {
+  font-size: 12px;
+  color: var(--info-ink);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.row { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
+details { border-top: 1px solid var(--outline); padding: 12px 0; }
+summary { cursor: pointer; font-weight: 600; line-height: 1.5; }
+a { color: var(--action); }
+.drill { border-left: 3px solid var(--info-ink); padding-left: 14px; }
+label { cursor: pointer; }
+progress { width: 100%; height: 9px; accent-color: var(--action); }
+.hidden { display: none; }
+.good { color: var(--success-ink); }
+
+#floci details:first-child { border-top: 0; }
+#floci pre {
+  overflow-x: auto;
+  background: var(--code-surface);
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+  padding: 12px;
+  font: 13px/1.6 var(--font-mono, monospace);
+}
+#floci p code { overflow-wrap: anywhere; }
+
+@media print {
+  :root { color-scheme: light; }
+  :root[data-standalone] { background: white; }
+  body {
+    --ink: #182230;
+    --muted-ink: #445369;
+    --panel: #ffffff;
+    --control: #edf1f7;
+    --outline: #adb8c8;
+    --action: #174cbc;
+    --info-ink: #174cbc;
+    --code-surface: #f5f7fa;
+    --success-ink: #12633b;
+  }
+  nav, button, select, .interactive { display: none; }
+  .hidden { display: block; }
+  details { break-inside: avoid; }
+}
+</style>
+<script>
+  const guideRoot = document.documentElement;
+  if (getComputedStyle(guideRoot).getPropertyValue('--background').trim()) {
+    guideRoot.removeAttribute('data-standalone');
+  }
+</script>
+<p class="intro">Prepare to explain how you build, deliver, secure and operate an AWS platform.</p><p class="muted">Use the 10-day plan for fundamentals, then follow the hands-on platform track to build and operate a sample service.</p>
+<nav aria-label="Guide sections"><button data-tab="floci" aria-pressed="true">Floci lab</button><button data-tab="learn" aria-pressed="false">Study modules</button><button data-tab="plan" aria-pressed="false">10-day plan</button><button data-tab="mock" aria-pressed="false">Mock interview</button><button data-tab="refs" aria-pressed="false">References</button></nav>
+<section id="floci">
+  <h2>Practice with your deployed Floci lab</h2>
+  <p>Use a computer on your homelab LAN with Pi-hole as its DNS resolver. The AWS API and returned SQS URLs use <code>http://floci.home</code>. Lambda Function URLs use <code>http://&lt;id&gt;.lambda-url.us-east-1.floci.home/</code>.</p>
+  <p class="muted">Floci 2.5.0 runs in memory. Replacing its pod clears lab resources. Use dummy data and credentials with these LAN HTTP endpoints.</p>
+  <div class="card">
+    <details open>
+      <summary>1. Connect and check the AWS API</summary>
+      <p>Run these commands in Bash with AWS CLI v2 and curl. Keep the same shell for the exercises so it retains the helper and resource names.</p>
+      <pre><code>export FLOCI_URL=http://floci.home
+aws_floci() {
+  env -u AWS_SESSION_TOKEN -u AWS_SECURITY_TOKEN \
+    AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test \
+    AWS_EC2_METADATA_DISABLED=true \
+    aws --no-cli-pager --region us-east-1 --endpoint-url "$FLOCI_URL" "$@"
+}
+
+curl -fsS "$FLOCI_URL/_floci/health"
+aws_floci s3api list-buckets</code></pre>
+      <p>Expect a health response with version <code>2.5.0</code> and an S3 bucket list. The helper supplies credentials for each command and leaves your AWS profiles alone.</p>
+    </details>
+    <details>
+      <summary>2. Store an S3 object and queue a job</summary>
+      <p>Create a uniquely named bucket and queue. The message tells a worker which object to read. These commands queue a job without requiring a worker.</p>
+      <pre><code>suffix="$(date +%s)-$RANDOM"
+bucket="floci-study-$suffix"
+queue="floci-study-$suffix"
+scratch="$(mktemp -d)"
+
+printf 'hello from the homelab\n' &gt; "$scratch/input.txt"
+aws_floci s3api create-bucket --bucket "$bucket"
+aws_floci s3api put-object --bucket "$bucket" --key input.txt \
+  --body "$scratch/input.txt"
+
+queue_url=$(aws_floci sqs create-queue --queue-name "$queue" \
+  --query QueueUrl --output text)
+printf '%s\n' "$queue_url"
+curl -fsS "$queue_url" --data 'Action=SendMessage&amp;Version=2012-11-05' \
+  --data-urlencode "MessageBody={\"bucket\":\"$bucket\",\"key\":\"input.txt\"}"
+
+aws_floci sqs receive-message --queue-url "$queue_url" \
+  --wait-time-seconds 5 --query 'Messages[0].Body' --output text
+aws_floci s3api get-object --bucket "$bucket" --key input.txt "$scratch/output.txt"
+cat "$scratch/output.txt"</code></pre>
+      <p>Expect the bucket and key in the message and <code>hello from the homelab</code> in the downloaded object. Use the returned queue URL as is on the LAN. The receive step leaves the message in the queue, so it can reappear after the visibility timeout.</p>
+    </details>
+    <details>
+      <summary>3. Invoke a Lambda Function URL</summary>
+      <p>This example uses the scratch directory and suffix from step 2. Install <code>zip</code> if needed. Use the returned Function URL exactly as issued. Traefik and Floci route the request by hostname.</p>
+      <pre><code>cat &gt; "$scratch/index.py" &lt;&lt;'PY'
+def handler(event, context):
+    return {"statusCode": 200, "body": "hello from Lambda"}
+PY
+
+(cd "$scratch" &amp;&amp; zip function.zip index.py)
+fn="floci-study-$suffix"
+aws_floci lambda create-function --function-name "$fn" \
+  --runtime python3.12 --handler index.handler --timeout 30 \
+  --zip-file "fileb://$scratch/function.zip" \
+  --role arn:aws:iam::000000000000:role/floci-study
+aws_floci lambda wait function-active-v2 --function-name "$fn"
+
+function_url=$(aws_floci lambda create-function-url-config \
+  --function-name "$fn" --auth-type NONE --query FunctionUrl --output text)
+printf '%s\n' "$function_url"
+curl -fsS --max-time 200 "$function_url"</code></pre>
+      <p>Expect <code>hello from Lambda</code>. The first call may wait for Kubernetes to pull the runtime image. This example uses an unauthenticated Function URL within the LAN. If you have cluster access, inspect the runtime pods with <code>kubectl -n floci-lambda get pods -l floci.io/service=lambda</code>.</p>
+    </details>
+    <details>
+      <summary>4. Provision with Terraform and inspect a dummy secret</summary>
+      <p>From the CV project root, copy the starter Terraform configuration into a fresh directory and switch its five provider endpoints to the LAN address. This lets you keep separate local Terraform state. The starter uses fixed resource names, so run one copy at a time against this emulator.</p>
+      <pre><code>tf_dir="$(mktemp -d)"
+sed 's|http://127\.0\.0\.1:4566|http://floci.home|g' \
+  applications/softtek-company-aws-devops-engineer/floci-lab/terraform/main.tf \
+  &gt; "$tf_dir/main.tf"
+terraform -chdir="$tf_dir" init
+terraform -chdir="$tf_dir" validate
+terraform -chdir="$tf_dir" plan -out=local.tfplan
+terraform -chdir="$tf_dir" apply local.tfplan
+
+aws_floci sqs list-queues --queue-name-prefix devops-lab-
+aws_floci secretsmanager get-secret-value --secret-id devops-lab/app \
+  --query SecretString --output text</code></pre>
+      <p>The plan should create a bucket, two queues with a redrive policy, a KMS key and a dummy secret. Expect <code>dummy-lab-value</code> inside the returned JSON. Terraform state and plan files contain the fake secret. After a Floci pod replacement, review a fresh plan to reconcile any missing resources.</p>
+    </details>
+    <details>
+      <summary>5. Observe a worker in Prometheus and Grafana</summary>
+      <p>Extend the S3/SQS exercise with a Go or Python worker that polls the queue, copies the object to an output key and deletes the message after success. In Kubernetes, set its AWS endpoint to <code>http://floci.floci.svc.cluster.local:4566</code> with the same dummy credentials and region. For an SQS client that sends directly to the returned queue URL, use the Service origin with the returned queue path.</p>
+      <p>Expose <code>/metrics</code> on the worker. Add its named Service port to your existing Prometheus scrape configuration or a matching ServiceMonitor if you use Prometheus Operator. In Grafana, plot job throughput, error fraction and processing p95. Start with a counter named <code>lab_jobs_processed_total</code> and a histogram named <code>lab_job_duration_seconds</code>.</p>
+      <p>Break the endpoint on the practice worker and track AWS request failures with a separate counter, such as <code>lab_aws_requests_total{service="sqs",result="error"}</code>. Restore the endpoint and confirm new jobs succeed and the backlog drains. Record the impact, detection, mitigation and recovery evidence for your interview.</p>
+    </details>
+    <details>
+      <summary>6. Troubleshoot and remove practice resources</summary>
+      <p>If a name fails to resolve, query Pi-hole directly. Both lookups should return Traefik’s LAN IP, <code>192.168.50.201</code>. If Pi-hole answers but regular requests fail, check your client’s DNS resolver and proxy settings. A 403 points you to the ingress LAN allowlist (<code>192.168.50.0/24</code>) or the API’s response body. A Function URL timeout warrants checking the Lambda pod events and logs.</p>
+      <pre><code>dig +short @192.168.50.235 floci.home
+dig +short @192.168.50.235 probe.lambda-url.us-east-1.floci.home
+kubectl -n floci-lambda get pods -l floci.io/service=lambda</code></pre>
+      <p>Run the cleanup lines for the exercises you completed, while the original shell variables still identify your resources.</p>
+      <pre><code>aws_floci lambda delete-function --function-name "${fn:?Run step 3 first}"
+aws_floci sqs delete-queue --queue-url "${queue_url:?Run step 2 first}"
+aws_floci s3api delete-object --bucket "${bucket:?Run step 2 first}" --key input.txt
+aws_floci s3api delete-bucket --bucket "${bucket:?Run step 2 first}"
+terraform -chdir="${tf_dir:?Run step 4 first}" destroy</code></pre>
+      <p>If your worker wrote an output object, remove it before deleting the bucket. The emulator covers API and delivery practice. Real AWS is needed to validate VPC routing, managed RDS behavior and AWS IAM enforcement.</p>
+    </details>
+  </div>
+</section>
+<section id="learn" class="hidden"><label for="topic">Choose a topic</label><select id="topic"><optgroup id="fundamentals" label="Fundamentals"></optgroup><optgroup id="platform" label="Hands-on platform track"></optgroup></select><div id="module"></div><div class="card"><div class="row"><strong>Readiness checklist</strong><span id="count" aria-live="polite"></span></div><p class="muted">Mark a module ready when you can explain it aloud and complete its exercise. Progress lasts for this page session.</p><progress id="progress" aria-label="Module readiness" value="0"></progress><div id="checks"></div></div></section>
+<section id="plan" class="hidden"><h2>Build evidence, then rehearse</h2><p>Each session: 15 minutes of concepts, 35–50 minutes of practice, then 10–25 minutes explaining decisions aloud. Use the Floci lab tab for Terraform, AWS CLI, Lambda and observability practice on your homelab.</p><div id="days"></div>
+  <div class="card">
+    <h3>Hands-on platform track</h3>
+    <p>Use one small HTTP service throughout the track. Open <strong>Study modules</strong> and work through the <strong>Hands-on platform track</strong> group in order.</p>
+    <ol>
+      <li>Build and debug the service locally with Docker, Kubernetes and a Linux VM.</li>
+      <li>Practice the AWS worker pipeline in Floci, then use an AWS sandbox to verify IAM and managed service behavior. Use Terraform to manage the sandbox infrastructure.</li>
+      <li>Rehearse EKS upgrades and incident response. Run the Argo CD and delivery labs locally or keep the sandbox cluster until you finish the track.</li>
+      <li>Promote the same image digest through GitHub Actions and Argo CD. Finish with an access check, a failure and recovery drill, and sandbox cleanup.</li>
+    </ol>
+  </div>
+  <div class="card"><h3>If the interview is tomorrow</h3><p>For a platform interview, rehearse an EKS incident, a Terraform replacement plan and a GitOps rollback. Walk through the AWS architecture and show how the CI run, image digest and deployment revision fit together. Review the AI module if the role also covers AI systems.</p></div></section>
+<section id="mock" class="hidden"><h2>45-minute interview rehearsal</h2><div class="card"><p><strong>0–10 min:</strong> Design an AWS API platform with private data storage, CI/CD and Terraform. Explain trust boundaries and failure recovery.</p><p><strong>10–20 min:</strong> A release raises p99 latency and 5xx. Describe your first five minutes, rollback decision and recovery verification.</p><p><strong>20–30 min:</strong> Explain OIDC, state security, secret rotation, policy-as-code and auditable deployments.</p><p><strong>30–40 min:</strong> Plan an EKS upgrade and describe what would make you pause it. Then explain how GitHub Actions publishes an image and Argo CD promotes and restores its digest through Git. If the role covers AI, use this slot to discuss LLM telemetry, tool authorization and release gates.</p><p><strong>40–45 min:</strong> Discuss tradeoffs and questions for the team: on-call expectations, SLO ownership, platform users, compliance scope and AI responsibilities.</p></div><button id="random">Draw a scenario</button><div id="scenario" aria-live="polite"></div><div class="card"><h3>Your answer structure</h3><p>Clarify impact and constraints → propose a design or hypothesis → explain tradeoffs and failure modes → describe verification and recovery.</p><p>For experience stories: context → your contribution → technical decisions → what you observed → what you would improve. Use only documented outcomes. Treat your repository setups as configuration examples and the Kubernetes cluster as personal homelab work.</p><label for="notes">Practice notes</label><textarea id="notes" placeholder="Assumptions, signals, first action, tradeoffs, verification…"></textarea><p class="muted">Notes stay in this page session; copy them before closing.</p><h3>Self-review rubric</h3><p>Can you name the user impact, identify a trust boundary, explain one tradeoff, handle a partial failure, and define a recovery check? Rehearse any missing part.</p></div></section>
+<section id="refs" class="hidden"><h2>Primary reading</h2><p>Use these official references to check current service details and implementation syntax. Check version-specific guidance before attempting an EKS upgrade or changing a Terraform backend.</p><div id="links" class="card"></div><p class="muted">Study material describes concepts and proposed exercises, not additional qualifications for your CV.</p></section>
+<script>
+const fundamentals = [["AWS architecture & networking", "Core \u2022 refresh", "Trace a request: DNS \u2192 TLS endpoint \u2192 load balancer or API Gateway \u2192 workload \u2192 database. Explain each trust boundary and failure point. A public subnet has a route to an internet gateway; a public IP and permitted traffic are also needed for direct IPv4 internet access. A NAT gateway supports outbound connections from private subnets, not unsolicited inbound access. Security groups are stateful; network ACLs are stateless. VPC endpoints can provide private access to supported AWS services without NAT.", "Compare EC2, ECS/Fargate and Lambda by runtime control, operational burden, scaling, execution constraints and cost. Design across availability zones, distinguish Multi-AZ availability from backup/restore, and explain RTO (acceptable recovery time) and RPO (acceptable data loss). For event-driven workloads, plan for duplicate delivery, retries, poison messages and dead-letter queues.", "Draw your S3 \u2192 EventBridge \u2192 Glue \u2192 MongoDB pipeline. Mark IAM permissions, private connectivity, logs, retry ownership and duplicate-processing prevention. Then design a hypothetical API with private compute and database, an ingress boundary and two availability zones. Label the hypothetical design clearly.", "An EC2 workload in a private subnet cannot reach S3. What do you check?", "Confirm DNS and region, routes, endpoint or NAT connectivity, security groups/NACLs, IAM and bucket/endpoint policies. Use error type to separate timeout from authorization failure; inspect logs and VPC Flow Logs where applicable. Avoid opening all inbound traffic as a troubleshooting shortcut."], ["Terraform & reusable platforms", "Core \u2022 practice", "Terraform plans the difference between configuration, state and provider-observed resources. State maps configuration addresses to real objects and can contain credentials even when values are marked sensitive. Protect remote state with encryption, scoped access, versioning and supported locking. Do not commit state or secrets. Locking prevents concurrent writers; it does not replace review.", "Build small modules with typed inputs, validation, outputs and pinned provider/module versions. Separate environment state and credentials to limit blast radius. Run fmt \u2192 init \u2192 validate \u2192 lint/security checks \u2192 plan \u2192 review \u2192 apply the reviewed plan. Treat saved plans as sensitive. Handle drift deliberately; use import and moved blocks where appropriate, and review replacement/destruction before applying.", "Use a disposable local copy of user-gateway. Add input validation and an example consumer. Write a checklist for module ownership, version upgrades, environment isolation, rollback/recovery and documentation. Read aws-secrets-encryption and identify which values enter state. A module is a reusable building block; a platform also needs a supported interface, ownership and feedback from developers.", "A Terraform plan unexpectedly replaces a database. What do you do?", "Stop the apply. Identify the changing attribute and provider behavior, verify drift and state mapping, inspect lifecycle settings and backup/recovery readiness, and determine whether a migration or configuration correction is needed. Do not manually edit state or force-unlock an active operation without understanding ownership."], ["CI/CD & safe delivery", "Core \u2022 practice", "Build once and promote the same immutable artifact by digest. A useful pipeline runs unit/integration checks, dependency and image scans, IaC checks, artifact publication, staged deployment and smoke tests. Protect deployment credentials and prevent untrusted pull-request code from accessing secrets. Use GitHub Actions OIDC to obtain short-lived AWS credentials with a trust policy restricted to the intended repository and environment/ref.", "Compare rolling, blue/green and canary releases. Define health checks, observation windows, success criteria and automated abort conditions. Coordinate database changes with expand/migrate/contract: application rollback cannot undo every schema change. Pin third-party actions to reviewed commits; use minimal workflow permissions, environment protections and deployment concurrency controls.", "Sketch a GitHub Actions workflow for Terraform validation and a separate reviewed deployment job. Describe OIDC trust restrictions and artifact provenance. Build a deployment runbook that checks error rate and latency after release, then either promotes or restores a known-good artifact.", "Your deployment passes CI but increases 5xx errors. What happens next?", "Pause promotion and assess user impact. Compare service and dependency signals with the release timeline. Roll back or disable the change if safe, respecting schema compatibility. Verify recovery through user-facing signals and record the incident; improve the missing deployment gate afterward."], ["Containers, APIs & scripting", "Core \u2022 refresh", "Containers isolate processes but share a host kernel. Use minimal images, multi-stage builds, a non-root user, read-only filesystems where practical, resource limits and graceful SIGTERM handling. Inject secrets at runtime. Distinguish startup, readiness and liveness: readiness gates traffic; liveness may restart a process. An aggressive liveness check can amplify an outage.", "For APIs and distributed work, use explicit timeouts, bounded retries with exponential backoff and jitter, idempotency keys, pagination and rate limits. Retries can amplify overload. At-least-once delivery requires duplicate handling. In Python/Bash automation, validate inputs, quote shell variables, report actionable failures, use dry-run modes, and avoid logging credentials. Shell strict mode helps but has edge cases; handle expected failures explicitly.", "Write a Python health checker with a timeout, bounded retries, structured output and nonzero failure exit code. Test timeout, 429, 500 and malformed responses locally. Explain why a payment-like operation cannot be retried safely without idempotency. Use your homelab only to demonstrate learning-level readiness/liveness behavior.", "A container restarts repeatedly under load. How do you investigate?", "Inspect exit code, termination reason, resource usage, logs and recent changes. Separate OOM termination from application crash or failing probes. Check CPU throttling, dependency latency and connection pools. Fix the cause before simply raising limits or disabling health checks."], ["Observability & reliability", "Priority \u2022 deepen", "Metrics show aggregate behavior, logs explain events, and traces connect work across services. Start with latency, traffic, errors and saturation. Prefer latency histograms and tail percentiles over averages. Propagate trace context and correlate structured logs with request/trace IDs. Keep tokens, credentials and personal data out of telemetry. Avoid unbounded metric labels such as user IDs.", "Define an SLI from a user journey, an SLO target and a time window. An error budget is the allowed unreliability within that window. Example: 99.9% request success permits 0.1% eligible failed requests; a time-based 99.9% objective permits 43.2 minutes in a 30-day month. These denominators differ. Burn rate is observed bad-event fraction divided by allowed fraction. Page on actionable user impact using suitable short and long windows.", "Instrument a local API with OpenTelemetry and inspect a trace, structured logs and a latency histogram. Design a CloudWatch dashboard for API errors/latency, workload saturation and dependency health. Create one symptom-based alert with an owner and runbook. Calculate the error budget for 1,000,000 requests at 99.9%: 1,000 failed requests.", "CPU is normal, but users report slow responses. What do you inspect?", "Check p95/p99 latency, traffic/error changes, traces, database queries and connection pools, upstream latency, queue depth, DNS/network issues and resource throttling. Low CPU does not rule out waiting on I/O, lock contention or exhausted pools."], ["Incidents & production readiness", "Priority \u2022 deepen", "Respond in this order: establish impact/severity \u2192 assign coordination \u2192 stabilize \u2192 verify recovery \u2192 investigate contributing causes \u2192 prevent recurrence. Record timestamps and hypotheses. Use incident roles and a communication cadence. Mitigation may precede a full diagnosis. Preserve useful evidence while avoiding unnecessary delay to recovery.", "A blameless postmortem records user impact, timeline, detection, contributing conditions, what helped and specific actions with owners and due dates. Avoid stopping at \u201chuman error.\u201d Production readiness includes dashboards, alerts, runbooks, capacity/load tests, dependency failure handling, backups and tested restores, ownership, rollback and access controls.", "Run a tabletop: a new release causes connection-pool exhaustion and elevated 5xx. Spend 10 minutes coordinating mitigation, 10 verifying recovery, and 10 writing a postmortem. State what evidence would change your hypothesis. Prepare a separate restore scenario and explain how it meets RTO/RPO.", "What is the difference between root cause analysis and a postmortem?", "Root cause analysis investigates mechanisms and contributing conditions. A postmortem is the broader learning record, including impact, response, timeline and follow-up. Complex outages often have multiple contributing causes; one label should not hide systemic weaknesses."], ["Security, secrets & governance", "Priority \u2022 deepen", "Apply least privilege to identity, resources and network access. IAM evaluation combines applicable policy types; explicit deny overrides allow. SCPs constrain available permissions but do not grant permissions. KMS key rotation differs from secret rotation. Encryption at rest does not prevent an authorized identity from reading data. Restrict both key usage and secret access, and protect Terraform state.", "DevSecOps puts preventive and detective controls into delivery: IaC scanning, secret scanning, dependency/image checks, deployment approvals and evidence retention. Policy-as-code expresses testable rules, for example denying publicly accessible databases or requiring encryption/tags. CloudTrail records supported API activity; data events require appropriate configuration. AWS Config records supported resource configuration/compliance; GuardDuty provides threat findings. None alone establishes compliance.", "Review aws-secrets-encryption as configuration, without assuming runtime success. Trace IAM \u2192 Secrets Manager \u2192 KMS \u2192 database. Explain how rotation updates the database and secret safely, how partial failure recovers and how clients refresh credentials. Write a sample policy test rejecting public RDS and a time-bounded exception process with owner, justification and review date.", "An auditor asks you to prove production changes were approved. What evidence matters?", "Link source commit, review/approval, CI checks, reviewed infrastructure plan, deployed artifact identity, deployment actor/time and relevant cloud audit events. Restrict access to evidence and define retention. An approval checkbox without traceability to the deployed change is weak evidence."], ["AI governance & LLM observability", "Preferred \u2022 learn", "Separate application uptime from model quality and safety. Track latency, errors, token usage/cost, provider/model version, prompt-template version, tool invocations and retrieval context metadata. Measure task success, groundedness and refusal behavior with representative evaluations and reviewed labels; these are not inferred from HTTP success. Monitor data/output shifts where relevant; shifts alone do not prove quality degradation.", "Threat-model prompt injection, sensitive-data leakage, unauthorized tools and excessive agency. Treat retrieved text and model output as untrusted. Enforce tool authorization outside the model; scope credentials, validate arguments, require human review for consequential actions, cap budgets/time and support cancellation. Redact telemetry, control access/retention and log decisions with suitable identifiers. Preserve enough versioning to investigate behavior without retaining sensitive raw prompts by default.", "Design a hypothetical internal assistant that can read deployment status but cannot deploy. Add a trace spanning retrieval, model request and tool call. Create an offline evaluation set with normal tasks, malicious retrieved instructions, unauthorized tool requests and unavailable-provider scenarios. Define approval/release gates and a kill switch before enabling write tools.", "An LLM endpoint returns 200, but gives unsafe answers. Is the service healthy?", "The transport is available but the application is failing its quality/safety objectives. Check evaluation and feedback signals, affected prompt/model/tool versions and trace evidence. Disable risky capabilities or roll back the relevant configuration, protect sensitive logs and verify with targeted evaluations before re-enabling."]];
+const platform = [
+  [
+    "Docker & Kubernetes workload operations",
+    "Hands-on • Local Kubernetes",
+    "Build a multi-stage OCI image, run as a non-root user, handle SIGTERM and pass configuration at runtime. Kubernetes uses a container runtime such as containerd. The same image can run locally with Docker and on Kubernetes.",
+    "Requests influence scheduling. Memory limits can cause OOM kills, while CPU limits can cause throttling. Readiness controls traffic, startup probes give slow applications time to initialize, and liveness detects a process that needs restarting. Keep liveness independent of shared upstream services.",
+    "Capture the image digest, rollout evidence and a short diagnosis of an unavailable replica.",
+    "A Deployment reports available replicas but clients still get 503s. What do you check?",
+    "Trace the request from ingress to Service and EndpointSlices. Check selectors, target ports, readiness, NetworkPolicies and whether the process is listening on the pod interface. Compare in-cluster requests with ingress requests to isolate the failing hop.",
+    [
+      "Build a small HTTP service with /healthz and /readyz. Run it locally, confirm the process runs as non-root, and verify Docker stop lets it finish in-flight requests.",
+      "Deploy the image by digest to kind or a dedicated homelab namespace. Use a Deployment, ClusterIP Service, dedicated ServiceAccount, requests and limits, and health probes. If applying ingress or egress policy, verify the CNI enforces it and allow the intended client and DNS paths.",
+      "Change the readiness path in the lab manifest. Inspect kubectl rollout status, kubectl describe pod and the Service EndpointSlices. Restore the manifest and verify both rollout and HTTP traffic."
+    ]
+  ],
+  [
+    "Linux system administration",
+    "Hands-on • Linux VM",
+    "Follow the path from the systemd unit to the process, socket and filesystem. Review users and groups, file ownership and modes, unit dependencies, journal retention, patching, and disk capacity versus inode exhaustion.",
+    "Triage with evidence before restarting. Load average can include tasks waiting on I/O. A full filesystem, a process holding deleted files, and a full inode table require different fixes. Use a conventional Linux VM with systemd for these drills. Talos nodes are managed through talosctl.",
+    "Write a runbook with the symptom, commands, observed cause, fix and post-reboot verification.",
+    "A daemon fails after reboot but works when you launch it manually. What do you inspect?",
+    "Compare the unit's user, environment, working directory and permissions with your shell. Read the boot journal with journalctl -b -u, then check mount and network dependencies, exit status, and whether another process owns the port.",
+    [
+      "Create a disposable Linux VM and a least-privilege systemd unit for a local HTTP service. Verify its effective user, listening socket with ss -lntp and status with systemctl.",
+      "In the VM, introduce a config permission error and then a port conflict. Diagnose each with journalctl -b -u, namei -l, and ss -lntp. Fix the unit or file ownership and verify the service after a reboot.",
+      "Use df -h, df -i and du -x on the VM to compare filesystem capacity, inode usage and directory sizes. Identify what you would inspect next if df and du disagree."
+    ]
+  ],
+  [
+    "AWS service integration",
+    "Hands-on • AWS sandbox",
+    "Use S3 for object storage, SQS to buffer work, Lambda for event-driven processing, CloudWatch for logs and metrics, and IAM roles for temporary credentials. Know when a continuously running service on EC2, ECS or EKS fits better.",
+    "An S3 notification can arrive more than once or out of order. A Lambda SQS consumer must tolerate replay. Choose an SQS visibility timeout that accommodates the Lambda timeout and retries, and use partial batch responses if the worker reports individual message failures.",
+    "Keep the service diagram, resource-scoped policy, one successful trace through the pipeline, a DLQ example and a cleanup inventory.",
+    "The queue is growing but Lambda errors are low. What do you check?",
+    "Compare producer rate with processing throughput, monitor age of the oldest message, and check event source mapping status, Lambda concurrency and throttling, and in-flight messages. Verify the backlog drains after mitigation.",
+    [
+      "Start with the Floci tab for CLI practice. For real AWS, use a dedicated sandbox profile and region, confirm the account with aws sts get-caller-identity, and set a budget alert before creating resources. Alerts can lag and do not cap spending.",
+      "Create an encrypted, private input bucket and a standard SQS queue and DLQ in the same Region. Configure a prefix-filtered S3 event and a queue policy scoped to the bucket ARN and source account. Use SSE-SQS for the lab queues and grant the Lambda role read access to the input prefix and write access to a separate output bucket or prefix.",
+      "Attach a Lambda consumer that copies an object to a deterministic output key. Upload dummy data, then test replay and send a deliberately unprocessable lab message. Check output, CloudWatch logs, queue age and DLQ behavior. Remove notifications, functions and mappings, queues, buckets, lab IAM resources and log groups when finished."
+    ]
+  ],
+  [
+    "Advanced Terraform",
+    "Hands-on • Local state, then AWS sandbox",
+    "Treat module inputs, outputs and state addresses as contracts. Pin module versions and provider constraints, commit the provider lock file, and use stable for_each keys. Use moved blocks for address refactors and import blocks to adopt existing resources after checking that configuration matches.",
+    "Split roots and state along environment and ownership boundaries. An S3 backend can use native lockfiles via use_lockfile on supported Terraform versions. Use encrypted, versioned storage and narrowly scoped state and lockfile access. Bootstrap the backend separately so its lifecycle is independent of workload teardown.",
+    "Save sanitized before/after plans showing an import, a move with zero replacements, deliberate drift resolution and verification that the plan is clean.",
+    "A module refactor plans to destroy and recreate every instance. What do you do?",
+    "Stop before applying. Compare old and new resource addresses and for_each keys, confirm the active state and provider, then add explicit moves and replan. Investigate any remaining replacement separately and require review of the new plan.",
+    [
+      "Use a local terraform_data resource to practice moving addresses before touching AWS. Package an SQS queue and DLQ as a module with typed inputs, validation and outputs, and consume it from a sandbox root.",
+      "Import a disposable queue created outside Terraform and reconcile the configuration until the plan is clean. Move its address into the module with an explicit moved block and verify the plan reports the move without creating or destroying the queue.",
+      "Change the sandbox queue's visibility timeout outside Terraform, identify the drift with terraform plan and decide whether to restore desired configuration or adopt the change in Git. Practice remote state locking on a separately bootstrapped sandbox backend. Review a fresh destroy plan before cleaning up lab resources."
+    ]
+  ],
+  [
+    "Production EKS operations",
+    "Hands-on • EKS sandbox and upgrade rehearsal",
+    "AWS manages the control plane. For a cluster with managed node groups, operators still own worker capacity and version rollout, cluster add-ons and workload reliability. Review API endpoint access, EKS access entries and Kubernetes authorization. Use a separate IAM role for each workload trust boundary through EKS Pod Identity or IAM roles for service accounts (IRSA).",
+    "A private worker subnet needs enough addresses for Pod networking and a path to required services. Trace the ingress path through the AWS Load Balancer Controller, load balancer targets and pods. With IP targets, the load balancer sends traffic directly to Pod IPs. Use topology spread across AZs, plan spare capacity for drains, and understand that PodDisruptionBudgets constrain voluntary evictions.",
+    "Record the upgrade sequence, health gates, an incident timeline and the recovery signals. Keep the sandbox results and the production runbook clearly labeled.",
+    "After a node group roll, pods stay Pending and targets turn unhealthy. How do you respond?",
+    "Pause the rollout. Check scheduling and sandbox creation events, node readiness, VPC CNI health and subnet IP availability. Check topology, taints, resource requests and storage AZ affinity when events point to scheduling. Restore capacity or known-good app configuration as appropriate, then verify healthy targets and request success.",
+    [
+      "Create a short-lived EKS sandbox cluster with a managed node group across two AZs and a documented path to the API endpoint. Deploy the lab workload and check node health, CoreDNS, VPC CNI, and Service endpoints. If using EBS, check the EBS CSI driver and volume AZ placement. Enable relevant control plane log types and inspect them in CloudWatch.",
+      "Before a test upgrade, review EKS upgrade insights, deprecated APIs, version skew and add-on compatibility. Rehearse the one-minor upgrade sequence and version-specific add-on order, including the control plane and node rollout. Check disruption budgets, spare capacity, and alert and restore procedures. The control plane cannot be downgraded in place.",
+      "Rehearse a bad readiness rollout or a controlled node drain under HTTP traffic. Use kubectl get events, kubectl describe pod, previous container logs and target health to diagnose. Verify request success and latency against baseline. After you finish the EKS labs, remove lab ingress and PVCs while controllers can reconcile, then delete the cluster and verify load balancers, volumes, NAT gateways and other billable resources are gone."
+    ]
+  ],
+  [
+    "GitOps with Argo CD",
+    "Hands-on • Local Kubernetes or EKS sandbox",
+    "An Application defines a Git source, desired path or chart, and target cluster and namespace. An AppProject restricts allowed sources, destinations and resource types. Argo CD reports sync and application health independently. A workload can be Synced and Degraded.",
+    "Separate image publishing from deployment reconciliation. Enable self-heal to correct live drift and review prune separately because it can delete managed resources removed from Git. Use sync waves for ordering, and ApplicationSet when repeated environment or cluster definitions justify a generator.",
+    "Keep the Git change, Argo CD diff, sync revision, health check and revert as an auditable deployment record.",
+    "A manual hotfix disappears while self-heal is enabled. What happened and how do you get a lasting fix?",
+    "The controller restored the declared state. Submit the fix in Git and verify the resulting sync and workload health. If an incident procedure temporarily pauses reconciliation, scope the pause and re-enable it after Git and the cluster agree.",
+    [
+      "Install a pinned Argo CD release in a disposable cluster. Use a lab AppProject and an Application pointed at a Kustomize overlay or Helm values. Deploy the sample image by digest and wait for both Synced and Healthy.",
+      "Review the live diff after changing the replica count as a lab-only drift drill. Enable self-heal for the lab application and watch that change revert. Practice prune by removing only a disposable tracked ConfigMap from Git.",
+      "Merge a manifest change with a bad readiness path. Observe sync and deployment health separately, revert the Git commit and verify both health and HTTP traffic have recovered."
+    ]
+  ],
+  [
+    "GitHub Actions for CI/CD",
+    "Hands-on • GitHub repository and AWS sandbox",
+    "Use a pull_request workflow for lint, tests and image builds, and a trusted branch or protected environment for publishing and promotion. Set least-privilege permissions at job scope, pin third-party actions to full commit SHAs, and keep untrusted PR code out of privileged workflows such as pull_request_target.",
+    "Use GitHub OIDC to assume a dedicated AWS publish role with an audience and exact repository/ref or environment subject in the trust policy. Grant id-token: write to the job that needs AWS access. Restrict the registry role to the intended ECR repository and use deployment concurrency and environment protections for promotion.",
+    "Capture a run URL, published digest, promotion PR, Argo CD sync revision and the result of a failed release rehearsal.",
+    "How can you prove staging and production ran the same artifact?",
+    "Use the image digest emitted by the publish step and promote that digest in both environments through Git review. Link each deployment commit and Argo CD sync revision to the build run, then verify the running image IDs.",
+    [
+      "Create a PR check that tests the sample app, builds its image and validates Kubernetes manifests and Terraform configuration with the project's tools. Open a failing PR and confirm the checks prevent a merge under branch protection.",
+      "Add an authenticated publish job on the trusted branch. Assume the AWS role via OIDC and push the image to sandbox ECR. Capture the digest as a job output and verify the published image exists.",
+      "Use that digest in a reviewed PR to the deployment repository. Check smoke test results after Argo CD reconciles. Promote the same digest to the next overlay and rehearse restoring the previous digest with a Git revert."
+    ]
+  ],
+  [
+    "Network security, IAM, secrets & monitoring",
+    "Hands-on • AWS sandbox or homelab observability",
+    "Trace DNS, TLS, load balancer listeners and targets, Service and EndpointSlices, and Pod-to-dependency traffic. Check VPC routes and endpoints, security groups, network ACLs and Kubernetes NetworkPolicies. CloudTrail can help explain cloud API activity, while VPC Flow Logs record network flow metadata for supported interfaces.",
+    "Use scoped workload identity, enforce least privilege on secrets and KMS keys, and fetch secret values at runtime through the SDK or an approved mount. Test whether clients reload rotated values. Use CloudWatch and Prometheus/Grafana to correlate user-facing errors and latency with workload, queue and dependency signals.",
+    "Document the request path, expected allow and deny results, a secret rotation check and one alert with an owner and recovery criterion.",
+    "A pod starts, but retrieving its secret fails. How do you tell networking from identity?",
+    "Check DNS and TLS connectivity from the workload and confirm routes, security groups and policies if the request times out. For an authorization error, verify the active role and role binding, the secret ARN and region, applicable identity and resource policies, and KMS key permissions when using a customer managed key. Correlate relevant CloudTrail events without recording secret values.",
+    [
+      "Use dig, curl -v and kubectl get endpointslices to trace a dummy request from DNS through TLS to the workload. Compare the homelab path through Pi-hole and Traefik with the AWS path through Route 53 and an ALB or a private endpoint.",
+      "Create a dummy secret in Secrets Manager. Grant the lab workload role read access to that ARN and verify an unrelated role is denied. Change the dummy value and verify a refreshed client can use it without printing the value to logs or adding it to Terraform inputs or outputs.",
+      "Graph HTTP success and p95 alongside worker queue age, as applicable. Make the lab dependency unavailable and verify the user-facing alert fires. Restore it and confirm traffic and backlog return to baseline. Use the homelab's Prometheus and Grafana for the same alert drill with local metrics."
+    ]
+  ]
+];
+const modules = [...fundamentals, ...platform];
+const days = [["1", "Map the AWS architecture", "Draw request/data flows; review VPC routes, endpoints and IAM.", "Explain timeout versus access denied."], ["2", "Make Terraform reusable", "Review your two setups; state protection, drift and module contracts.", "Explain safe handling of a database replacement plan."], ["3", "Design delivery safeguards", "OIDC, artifact promotion, canary signals and schema compatibility.", "Walk through a failed release and rollback."], ["4", "Debug containers and scripts", "Implement the bounded health checker and inspect restart scenarios.", "Explain retries, idempotency and probe failure modes."], ["5", "Observe a user journey", "Add a local trace and dashboard sketch; calculate an SLO budget.", "Explain p99 latency and actionable alerts."], ["6", "Practice an incident", "Run the tabletop and write a short postmortem.", "Separate mitigation, diagnosis and prevention."], ["7", "Secure the platform", "Review secrets/KMS boundaries; create one policy-as-code rule.", "Show evidence for an approved production change."], ["8", "Understand AI oversight", "Threat model a read-only assistant and define an evaluation set.", "Explain why 200 responses do not prove quality."], ["9", "Connect your examples", "Prepare truthful AWS pipeline, Terraform and troubleshooting stories.", "Keep work, repository configuration and homelab scope distinct."], ["10", "Run a mock interview", "45 minutes: architecture, troubleshooting, security and AI scenario.", "Identify weak explanations and repeat only those drills."]];
+const refs = [["AWS Well-Architected", "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"], ["AWS IAM policy evaluation", "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"], ["Terraform state", "https://developer.hashicorp.com/terraform/language/state"], ["GitHub Actions: AWS OIDC", "https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws"], ["OpenTelemetry signals", "https://opentelemetry.io/docs/concepts/signals/"], ["Google SRE workbook: SLO alerting", "https://sre.google/workbook/alerting-on-slos/"], ["AWS Secrets Manager rotation", "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"], ["NIST AI Risk Management Framework", "https://www.nist.gov/itl/ai-risk-management-framework"], ["OWASP GenAI Security Project", "https://genai.owasp.org/"]].concat([
+  ["Amazon EKS Best Practices Guide", "https://docs.aws.amazon.com/eks/latest/best-practices/introduction.html"],
+  ["Amazon EKS cluster updates", "https://docs.aws.amazon.com/eks/latest/userguide/update-cluster.html"],
+  ["Amazon EKS Pod Identity", "https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html"],
+  ["AWS Lambda with Amazon SQS", "https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html"],
+  ["Terraform S3 backend", "https://developer.hashicorp.com/terraform/language/backend/s3"],
+  ["Terraform module refactoring", "https://developer.hashicorp.com/terraform/language/modules/develop/refactoring"],
+  ["Argo CD automated sync policy", "https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/"],
+  ["GitHub Actions secure use", "https://docs.github.com/en/actions/reference/security/secure-use"],
+  ["Docker build best practices", "https://docs.docker.com/build/building/best-practices/"],
+  ["Kubernetes debugging", "https://kubernetes.io/docs/tasks/debug/"],
+  ["systemd manual", "https://www.freedesktop.org/software/systemd/man/latest/systemd.html"]
+]);
+let current = 0;
+const ready = new Set();
+const el = id => document.getElementById(id);
+function safe(value) {
+  const div = document.createElement('div');
+  div.textContent = value;
+  return div.innerHTML;
+}
+function renderModule(){
+  const m = modules[current];
+  const steps = m[7] ? `<ol>${m[7].map(step => `<li>${safe(step)}</li>`).join('')}</ol>` : '';
+  el('module').innerHTML=`<article class="card"><span class="badge">${safe(m[1])}</span><h2>${safe(m[0])}</h2><h3>Understand</h3><p>${safe(m[2])}</p><h3>Explain the tradeoffs</h3><p>${safe(m[3])}</p><div class="drill"><h3>Practice and deliverable</h3>${steps}<p>${safe(m[4])}</p></div><details><summary>Interview check: ${safe(m[5])}</summary><p>${safe(m[6])}</p></details></article>`;
+}
+modules.forEach((m,i)=>{const opt=document.createElement('option');opt.value=i;opt.textContent=`${i+1}. ${m[0]}`;el(i < fundamentals.length ? 'fundamentals' : 'platform').append(opt);const d=document.createElement('p');d.innerHTML=`<label><input type="checkbox" data-ready="${i}"> ${safe(m[0])}</label>`;el('checks').append(d)});
+el('topic').addEventListener('change',e=>{current=+e.target.value;renderModule()});
+function renderReadiness() {
+  el('count').textContent = `${ready.size} / ${modules.length} ready`;
+  el('progress').value = ready.size;
+}
+el('progress').max = modules.length;
+el('checks').addEventListener('change', event => {
+  const index = Number(event.target.dataset.ready);
+  if (event.target.checked) ready.add(index);
+  else ready.delete(index);
+  renderReadiness();
+});
+renderReadiness();
+renderModule();
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('hidden',s.id!==b.dataset.tab));document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}));el('days').innerHTML=days.map(d=>`<details><summary>Day ${d[0]} · ${safe(d[1])}</summary><p>${safe(d[2])}</p><p><strong>Ready when:</strong> ${safe(d[3])}</p></details>`).join('');el('links').innerHTML=refs.map(r=>`<p><a href="${r[1]}" target="_blank" rel="noopener noreferrer">${safe(r[0])} ↗</a></p>`).join('');let previous=-1;el('random').addEventListener('click',()=>{let n;do{n=Math.floor(Math.random()*modules.length)}while(n===previous);previous=n;el('scenario').innerHTML=`<div class="card"><strong>${safe(modules[n][5])}</strong><p class="muted">Answer aloud before revealing the guide.</p><details><summary>Suggested reasoning</summary><p>${safe(modules[n][6])}</p></details></div>`});
+</script></html>
