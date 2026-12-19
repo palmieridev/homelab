@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-availability
+  labels:
+    app.kubernetes.io/part-of: kubernetes-labs
+    pod-security.kubernetes.io/enforce: restricted
+  annotations:
+    homelab/description: Disposable Service routing and probe exercise
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: lab
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: lab-budget
+spec:
+  hard:
+    requests.cpu: 100m
+    requests.memory: 128Mi
+    limits.cpu: 400m
+    limits.memory: 128Mi
+    pods: "2"
+    services: "1"
+    persistentvolumeclaims: "0"
