@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-network
+  labels:
+    app.kubernetes.io/part-of: kubernetes-labs
+    pod-security.kubernetes.io/enforce: restricted
+  annotations:
+    homelab/description: Disposable DNS and database isolation exercise
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: lab
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: lab-budget
+spec:
+  hard:
+    requests.cpu: 200m
+    requests.memory: 256Mi
+    limits.cpu: 800m
+    limits.memory: 256Mi
+    pods: "4"
+    services: "1"
+    persistentvolumeclaims: "0"

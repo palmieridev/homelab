@@ -11,6 +11,7 @@ Run commands from the repository root. These manifests are separate from the inf
 | 02 | The application won't start | [Start exercise](02-container-startup/README.md) |
 | 03 | Running but unavailable | [Start exercise](03-running-but-unavailable/README.md) |
 | 04 | Trace a LAN request | [Start exercise](04-trace-a-lan-request/README.md) |
+| 05 | Network isolation | [Start exercise](05-network-isolation/README.md) |
 
 Start with the scenario README. Open hints when you need them. The solution contains spoilers.
 
