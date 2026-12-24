@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lab-scheduling
+  labels:
+    app.kubernetes.io/part-of: kubernetes-labs
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: lab
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: lab-budget
+  annotations:
+    homelab/description: Admit one oversized Pod so the scheduler can report the placement failure
+spec:
+  hard:
+    pods: "1"
+    requests.cpu: "8"
+    limits.cpu: "8"
+    requests.memory: 64Mi
+    limits.memory: 64Mi
+    services: "0"
+    persistentvolumeclaims: "0"
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]

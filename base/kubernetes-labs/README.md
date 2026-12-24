@@ -12,6 +12,7 @@ Run commands from the repository root. These manifests are separate from the inf
 | 03 | Running but unavailable | [Start exercise](03-running-but-unavailable/README.md) |
 | 04 | Trace a LAN request | [Start exercise](04-trace-a-lan-request/README.md) |
 | 05 | Network isolation | [Start exercise](05-network-isolation/README.md) |
+| 06 | Pods stuck Pending | [Start exercise](06-pods-stuck-pending/README.md) |
 
 Start with the scenario README. Open hints when you need them. The solution contains spoilers.
 
