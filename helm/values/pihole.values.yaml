@@ -6,6 +6,8 @@ dnsmasq:
     # Match the Traefik MetalLB IP pinned in traefik.values.yaml.
     - address=/*.lambda-url.us-east-1.floci.home/192.168.50.201
     - local=/lambda-url.us-east-1.floci.home/
+    # Keep AAAA and HTTPS queries for the local A record from returning upstream NXDOMAIN.
+    - local=/firefly.home/
 persistentVolumeClaim:
   enabled: true
 ingress:

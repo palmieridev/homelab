@@ -19,6 +19,8 @@ repositories:
     url: https://grafana.github.io/helm-charts
   - name: promtail
     url: https://grafana.github.io/helm-charts
+  - name: firefly-iii
+    url: https://firefly-iii.github.io/kubernetes/
   - name: groundhog2k
     url: https://groundhog2k.github.io/helm-charts/
 ---
@@ -139,3 +141,14 @@ releases:
     values:
       - ./values/postgres.values.yaml
 
+  # Personal finance
+  - name: firefly-iii
+    namespace: vault
+    chart: firefly-iii/firefly-iii
+    version: 1.10.2
+    needs:
+      - vault/postgres
+      - traefik-system/traefik
+    wait: true
+    values:
+      - ./values/firefly-iii.values.yaml

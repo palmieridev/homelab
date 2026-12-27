@@ -125,6 +125,30 @@ extraObjects:
       alpnProtocols:
         - postgresql
 
+  - apiVersion: networking.k8s.io/v1
+    kind: NetworkPolicy
+    metadata:
+      name: firefly-iii-ingress
+      namespace: vault
+    spec:
+      podSelector:
+        matchLabels:
+          app.kubernetes.io/instance: firefly-iii
+          app.kubernetes.io/name: firefly-iii
+      policyTypes:
+        - Ingress
+      ingress:
+        - from:
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: traefik-system
+              podSelector:
+                matchLabels:
+                  app.kubernetes.io/name: traefik
+          ports:
+            - protocol: TCP
+              port: 8080
+
 # -------------------------------------------------------
 # Traefik API / Dashboard
 # Accessible internally at http://traefik.home/dashboard/
