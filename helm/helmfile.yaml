@@ -19,6 +19,8 @@ repositories:
     url: https://grafana.github.io/helm-charts
   - name: promtail
     url: https://grafana.github.io/helm-charts
+  - name: groundhog2k
+    url: https://groundhog2k.github.io/helm-charts/
 ---
 releases:
   # Distributed storage
@@ -128,3 +130,12 @@ releases:
     version: 6.17.1
     values:
       - ./values/promtail.values.yaml
+
+  - name: postgres
+    namespace: vault
+    chart: groundhog2k/postgres
+    version: 1.6.10
+    wait: true
+    values:
+      - ./values/postgres.values.yaml
+

@@ -75,11 +75,13 @@ service:
 # -------------------------------------------------------
 ports:
   web:
+    asDefault: true
     expose:
       default: true
     exposedPort: 80
     protocol: TCP
   websecure:
+    asDefault: true
     expose:
       default: true
     exposedPort: 443
@@ -87,6 +89,41 @@ ports:
     http:
       tls:
         enabled: false # set true when you add cert-manager / TLS termination
+
+  postgres:
+    port: 5432
+    expose:
+      default: true
+    exposedPort: 5432
+    protocol: TCP
+
+# The vault namespace is created with the database credentials before deployment.
+extraObjects:
+  - apiVersion: traefik.io/v1alpha1
+    kind: IngressRouteTCP
+    metadata:
+      name: postgres
+      namespace: vault
+    spec:
+      entryPoints:
+        - postgres
+      routes:
+        - match: HostSNI(`postgres.home`)
+          services:
+            - name: postgres
+              port: 5432
+      tls:
+        options:
+          name: postgres
+
+  - apiVersion: traefik.io/v1alpha1
+    kind: TLSOption
+    metadata:
+      name: postgres
+      namespace: vault
+    spec:
+      alpnProtocols:
+        - postgresql
 
 # -------------------------------------------------------
 # Traefik API / Dashboard

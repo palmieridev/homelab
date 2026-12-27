@@ -1,0 +1,55 @@
+fullnameOverride: postgres
+
+image:
+  tag: 17.10-bookworm
+
+serviceAccount:
+  create: true
+
+settings:
+  existingSecret: postgres-admin
+
+# Bootstrap Firefly's database and role on the shared PostgreSQL instance.
+userDatabase:
+  existingSecret: firefly-iii-credentials
+  name:
+    secretKey: DB_DATABASE
+  user:
+    secretKey: DB_USERNAME
+  password:
+    secretKey: DB_PASSWORD
+
+storage:
+  className: longhorn
+  requestedSize: 5Gi
+
+networkPolicy:
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/instance: firefly-iii
+              app.kubernetes.io/name: firefly-iii
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: traefik-system
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: traefik
+      ports:
+        - port: 5432
+          protocol: TCP
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    memory: 1Gi
+
+initResources:
+  requests:
+    cpu: 25m
+    memory: 32Mi
+  limits:
+    memory: 128Mi
